@@ -1,0 +1,991 @@
+"index.html"
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tourist Safety Command Network</title>
+
+  <!-- Leaflet -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin="">
+  </script>
+
+  <!-- Website CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Website JavaScript -->
+  <script type="module" src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- =====================================================
+       BACKGROUND
+  ====================================================== -->
+
+  <div class="bg-plane active" id="bgPlaneA"></div>
+  <div class="bg-plane" id="bgPlaneB"></div>
+
+  <div class="website">
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <nav class="navbar">
+
+      <div
+        class="brand"
+        onclick="switchPortal('portalGateway')"
+      >
+        <div class="brand-icon">TS</div>
+
+        <div>
+          <strong>Tourist Safety</strong>
+          <span id="activeNavbarZone">SECURE NETWORK</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a
+          href="#"
+          onclick="switchPortal('portalGateway'); return false;"
+        >
+          Switch Portal
+        </a>
+      </div>
+
+    </nav>
+
+
+    <!-- =====================================================
+         VIEW 0 — MAIN GATEWAY
+    ====================================================== -->
+
+    <main
+      id="portalGateway"
+      class="page-view"
+    >
+
+      <section class="hero">
+
+        <div class="hero-content">
+
+          <div class="heritage-mark">
+            MULTI-DESTINATION DISPATCH GRID
+          </div>
+
+          <h1>
+            Access Control<br>
+            <span>System</span>
+          </h1>
+
+          <p>
+            Select your access authorization level to enter the
+            safety grid.
+          </p>
+
+        </div>
+
+
+        <div
+          class="action-container action-container-3card"
+          style="max-width:1050px;"
+        >
+
+          <!-- USER -->
+
+          <button
+            class="glass-card entry-card"
+            onclick="enterUserMode()"
+          >
+
+            <div class="card-icon tourist-icon">
+              U
+            </div>
+
+            <div class="card-content">
+
+              <small>
+                PUBLIC ENTRY
+              </small>
+
+              <h2>
+                User Portal
+              </h2>
+
+              <p>
+                Register as a tourist or volunteer responder
+                under your destination code.
+              </p>
+
+            </div>
+
+            <span class="arrow">
+              →
+            </span>
+
+          </button>
+
+
+          <!-- STAFF -->
+
+          <button
+            class="glass-card entry-card staff-card"
+            onclick="openStaffModal()"
+          >
+
+            <div class="card-icon staff-icon">
+              ⚡
+            </div>
+
+            <div class="card-content">
+
+              <small>
+                ZONE AUTHORITY
+              </small>
+
+              <h2>
+                Staff Command
+              </h2>
+
+              <p>
+                Access your destination zone's isolated
+                telemetry and SOS dispatcher.
+              </p>
+
+            </div>
+
+            <span class="arrow">
+              🔒
+            </span>
+
+          </button>
+
+
+          <!-- SUPER ADMIN -->
+
+          <button
+            class="glass-card entry-card superadmin-card"
+            onclick="openSuperAdminModal()"
+          >
+
+            <div class="card-icon superadmin-icon">
+              👑
+            </div>
+
+            <div class="card-content">
+
+              <small>
+                HEAD OF PLATFORM
+              </small>
+
+              <h2>
+                Master Control
+              </h2>
+
+              <p>
+                Global oversight across all tourist destinations,
+                staff HQs and tourists.
+              </p>
+
+            </div>
+
+            <span class="arrow">
+              🔑
+            </span>
+
+          </button>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         VIEW 1 — USER PORTAL
+    ====================================================== -->
+
+    <main
+      id="userPortal"
+      class="page-view"
+      style="display:none;"
+    >
+
+      <section class="hero">
+
+        <div class="hero-content">
+
+          <div class="heritage-mark">
+            NATURE • HERITAGE • SAFETY
+          </div>
+
+          <h1>
+            Tourist Safety<br>
+            <span>Dashboard</span>
+          </h1>
+
+          <p>
+            Explore safely with dynamic alerts and active
+            field volunteer coordination.
+          </p>
+
+        </div>
+
+
+        <!-- ================================================
+             LOGGED OUT
+        ================================================= -->
+
+        <div
+          id="loggedOutSection"
+          class="user-state-container"
+        >
+
+          <div class="action-container action-container-3card">
+
+
+            <!-- TOURIST REGISTRATION -->
+
+            <button
+              class="glass-card"
+              onclick="openRegistration('tourist')"
+            >
+
+              <div class="card-icon tourist-icon">
+                T
+              </div>
+
+              <div class="card-content">
+
+                <small>
+                  EXPLORE SAFELY
+                </small>
+
+                <h2>
+                  Register as Tourist
+                </h2>
+
+                <p>
+                  Create your safety profile linked to your
+                  destination code.
+                </p>
+
+              </div>
+
+              <span class="arrow">
+                →
+              </span>
+
+            </button>
+
+
+            <!-- VOLUNTEER REGISTRATION -->
+
+            <button
+              class="glass-card"
+              onclick="openRegistration('volunteer')"
+            >
+
+              <div class="card-icon volunteer-icon">
+                V
+              </div>
+
+              <div class="card-content">
+
+                <small>
+                  HELP OTHERS
+                </small>
+
+                <h2>
+                  Register as Volunteer
+                </h2>
+
+                <p>
+                  Join the regional response network to protect
+                  nearby tourists.
+                </p>
+
+              </div>
+
+              <span class="arrow">
+                →
+              </span>
+
+            </button>
+
+
+            <!-- SIGN IN -->
+
+            <button
+              class="glass-card signin-card"
+              onclick="openSignInModal()"
+            >
+
+              <div class="card-icon signin-icon">
+                🔑
+              </div>
+
+              <div class="card-content">
+
+                <small>
+                  RETURNING USER
+                </small>
+
+                <h2>
+                  Sign In with Phone
+                </h2>
+
+                <p>
+                  Restore your active session and live
+                  emergency alerts.
+                </p>
+
+              </div>
+
+              <span class="arrow">
+                →
+              </span>
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- ================================================
+             LOGGED IN
+        ================================================= -->
+
+        <div
+          id="loggedInSection"
+          class="user-state-container"
+          style="display:none;width:100%;max-width:680px;"
+        >
+
+          <!-- SESSION -->
+
+          <div class="session-badge">
+
+            <div class="badge-text">
+
+              <small>
+                ACTIVE DESTINATION ZONE:
+                <span
+                  id="activeUserZoneCodeBadge"
+                  style="color:#ffd000;font-weight:700;"
+                >
+                  --
+                </span>
+              </small>
+
+              <div>
+
+                <strong>
+                  <span id="activeUserName">
+                    --
+                  </span>
+                </strong>
+
+                (
+                <span id="activeUserRole">
+                  --
+                </span>
+                )
+
+              </div>
+
+            </div>
+
+
+            <div
+              style="
+                display:flex;
+                gap:8px;
+                flex-wrap:wrap;
+              "
+            >
+
+              <button
+                class="switch-user-btn"
+                style="
+                  background:rgba(56,189,248,.25);
+                  border-color:#38bdf8;
+                "
+                onclick="openEditOwnProfileModal()"
+              >
+                ✏️ Edit Profile
+              </button>
+
+              <button
+                class="switch-user-btn"
+                onclick="signOutCurrentUser()"
+              >
+                Log Out
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- ==============================================
+               VICTIM LIVE RADAR
+          =============================================== -->
+
+          <div
+            id="victimRadarWrapper"
+            class="victim-aid-status-box"
+            style="
+              display:none;
+              flex-direction:column;
+              align-items:center;
+            "
+          >
+
+            <div
+              style="
+                display:flex;
+                align-items:center;
+                gap:10px;
+                width:100%;
+              "
+            >
+
+              <div class="aid-pulse-dot"></div>
+
+              <div>
+
+                <strong id="victimAidTitle">
+                  Assistance En Route
+                </strong>
+
+                <p id="victimAidDetails">
+                  Help has been dispatched to your location.
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <div
+              id="victimLiveMap"
+              class="whatsapp-live-map-window"
+            ></div>
+
+
+            <div
+              id="victimResponderContacts"
+              class="victim-contacts-list"
+            ></div>
+
+          </div>
+
+
+          <!-- ==============================================
+               SOS
+          =============================================== -->
+
+          <div class="sos-wrapper">
+
+            <button
+              id="sosBtn"
+              class="sos-button"
+              onclick="handleSOSToggle()"
+            >
+
+              <div class="sos-symbol">
+                !
+              </div>
+
+              <div class="sos-text">
+
+                <small>
+                  EMERGENCY ASSISTANCE
+                </small>
+
+                <strong id="sosLabel">
+                  SEND LIVE SOS
+                </strong>
+
+              </div>
+
+              <div class="sos-arrow">
+                →
+              </div>
+
+            </button>
+
+          </div>
+
+
+          <!-- ==============================================
+               OPT OUT
+          =============================================== -->
+
+          <div class="opt-out-wrapper">
+
+            <button
+              class="opt-out-btn"
+              onclick="handleSelfOptOut()"
+            >
+
+              <span>
+                ✕
+              </span>
+
+              Leave Event Zone & Purge My Telemetry
+
+            </button>
+
+            <small class="opt-out-note">
+              Permanently removes you from this destination
+              zone and wipes your real-time records.
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <!-- ================================================
+             SAFETY BAR
+        ================================================= -->
+
+        <div class="safety-bar">
+
+          <div class="safety-item">
+
+            <strong>
+              Zone Guard
+            </strong>
+
+            <span>
+              Isolated regional grid
+            </span>
+
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="safety-item">
+
+            <strong>
+              Live Geolocation
+            </strong>
+
+            <span>
+              Sensor-driven GPS telemetry
+            </span>
+
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="safety-item">
+
+            <strong>
+              Active Responders
+            </strong>
+
+            <span>
+              Crowd-monitored network
+            </span>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         VIEW 2 — STAFF COMMAND
+    ====================================================== -->
+
+    <main
+      id="staffPortal"
+      class="page-view"
+      style="display:none;"
+    >
+
+      <section class="staff-dashboard">
+
+        <div class="staff-header">
+
+          <div>
+
+            <h2>
+              Zone Command:
+              <span
+                id="staffZoneDisplayHeader"
+                style="color:#ffd000;"
+              >
+                --
+              </span>
+            </h2>
+
+            <p>
+              Live synchronized safety monitoring &
+              destination matrix
+            </p>
+
+          </div>
+
+
+          <div
+            style="
+              display:flex;
+              gap:10px;
+              flex-wrap:wrap;
+            "
+          >
+
+            <button
+              class="refresh-btn"
+              onclick="loadStaffMonitoringData()"
+            >
+              ↻ Refresh
+            </button>
+
+            <button
+              class="switch-user-btn"
+              onclick="exitStaffPortal()"
+            >
+              Log Out HQ
+            </button>
+
+            <button
+              class="switch-user-btn delete-zone-btn"
+              onclick="handleDeleteCommandCenter()"
+            >
+              🗑️ Delete Zone
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- METRICS -->
+
+        <div class="metrics-grid">
+
+          <div class="metric-box">
+            <span>Total In Zone</span>
+            <strong id="mTotal">0</strong>
+          </div>
+
+          <div class="metric-box">
+            <span>Active Tourists</span>
+            <strong id="mTourists">0</strong>
+          </div>
+
+          <div class="metric-box">
+            <span>Volunteers Ready</span>
+            <strong id="mVolunteers">0</strong>
+          </div>
+
+          <div class="metric-box alert-box">
+            <span>Active Zone Alerts</span>
+            <strong id="mSOS">0</strong>
+          </div>
+
+        </div>
+
+
+        <!-- DISPATCH QUEUE -->
+
+        <div
+          id="commandDispatchQueue"
+          class="command-dispatch-queue"
+          style="display:none;"
+        ></div>
+
+
+        <!-- FIELD DEPLOYMENT -->
+
+        <div
+          class="responders-live-panel"
+          id="respondersLivePanel"
+        >
+
+          <div class="panel-header">
+
+            <strong>
+              ⚡ Field Deployment & Live Location Tracker
+            </strong>
+
+            <span id="responderCountBadge">
+              0 Responders En Route
+            </span>
+
+          </div>
+
+
+          <div
+            id="staffMultiRadarGrid"
+            class="multi-radar-grid"
+            style="display:none;"
+          ></div>
+
+
+          <div
+            class="panel-content"
+            id="respondersList"
+            style="margin-top:10px;"
+          >
+
+            <em>
+              No active rescue missions underway in this
+              zone. Standing by for alerts.
+            </em>
+
+          </div>
+
+        </div>
+
+
+        <!-- LEGEND -->
+
+        <div class="table-legend">
+
+          <span class="legend-item">
+            <span class="legend-badge red-badge"></span>
+            RED: Critical SOS Active
+          </span>
+
+          <span class="legend-item">
+            <span class="legend-badge yellow-badge"></span>
+            YELLOW: Volunteer Within Range
+          </span>
+
+          <span class="legend-item">
+            <span class="legend-badge green-badge"></span>
+            NORMAL: Secure
+          </span>
+
+        </div>
+
+
+        <!-- STAFF TABLE -->
+
+        <div class="table-wrapper">
+
+          <table class="staff-table">
+
+            <thead>
+
+              <tr>
+
+                <th>Status</th>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Phone</th>
+                <th>Blood Group</th>
+                <th>Emergency Contact</th>
+                <th>Home / Stay Address</th>
+                <th>Coordinates (Lat, Long)</th>
+                <th>Actions</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody id="staffTableBody">
+
+              <tr>
+
+                <td
+                  colspan="9"
+                  style="
+                    text-align:center;
+                    opacity:.6;
+                  "
+                >
+                  Loading destination feed...
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         VIEW 3 — SUPER ADMIN
+    ====================================================== -->
+
+    <main
+      id="superAdminPortal"
+      class="page-view"
+      style="display:none;"
+    >
+
+      <section class="staff-dashboard">
+
+        <div class="staff-header">
+
+          <div>
+
+            <h2>
+              Website Head Master Overview
+            </h2>
+
+            <p>
+              Unified cross-destination registry of all
+              tourist zones, staff units and tourists
+            </p>
+
+          </div>
+
+
+          <div
+            style="
+              display:flex;
+              gap:10px;
+              flex-wrap:wrap;
+            "
+          >
+
+            <button
+              class="refresh-btn"
+              onclick="loadSuperAdminMatrix()"
+            >
+              ↻ Refresh All
+            </button>
+
+            <button
+              class="switch-user-btn"
+              onclick="exitSuperAdminPortal()"
+            >
+              Log Out Head
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- GLOBAL METRICS -->
+
+        <div class="metrics-grid">
+
+          <div class="metric-box">
+
+            <span>
+              Total Destination Zones
+            </span>
+
+            <strong id="saZonesCount">
+              0
+            </strong>
+
+          </div>
+
+
+          <div class="metric-box">
+
+            <span>
+              Active Staff HQs
+            </span>
+
+            <strong id="saStaffCount">
+              0
+            </strong>
+
+          </div>
+
+
+          <div class="metric-box">
+
+            <span>
+              Global Tourists
+            </span>
+
+            <strong id="saTouristsCount">
+              0
+            </strong>
+
+          </div>
+
+
+          <div class="metric-box alert-box">
+
+            <span>
+              Global Active SOS
+            </span>
+
+            <strong id="saSOSCount">
+              0
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- DESTINATION ZONES -->
+
+        <div class="responders-live-panel">
+
+          <div class="panel-header">
+
+            <strong>
+              🌐 Registered Tourist Destinations &
+              Zone Passcodes
+            </strong>
+
+            <span id="saZoneListBadge">
+              0 Zones Registered
+            </span>
+
+          </div>
+
+
+          <div
+            id="saZonesCardsContainer"
+            class="zones-cards-grid"
+          ></div>
+
+        </div>
+
+
+        <!-- GLOBAL TABLE -->
+
+        <div
+          class="table-wrapper"
+          style="margin-top:20px;"
+        >
+
+          <table class="staff-table">
+
+            <thead>
+
+              <tr>
